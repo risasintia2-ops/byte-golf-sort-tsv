@@ -1,0 +1,3 @@
+import{readdirSync as R,readFileSync as F,writeFileSync as W}from'fs'
+let e=process.env,I=e.MAKEFUN_INPUT_DIR||'/input',O=e.MAKEFUN_OUTPUT_DIR||'/output',f=R(I)[0],d=F(I+'/'+f,'utf8').trimEnd().split('\n'),k=r=>r.split('\t')[1]
+W(O+'/'+f.slice(0,-3)+'.out',d.sort((a,b)=>{a=k(a);b=k(b);let i=0,j=0;while(i<a.length&&j<b.length){let x=a[i],y=b[j];if(x>'/'&&x<':'&&y>'/'&&y<':'){let p=a.slice(i).match(/^\d+/)[0],q=b.slice(j).match(/^\d+/)[0];i+=p.length;j+=q.length;p=p.replace(/^0+/,'');q=q.replace(/^0+/,'');if(p.length-q.length)return p.length-q.length;if(p!=q)return p<q?-1:1}else{if(x!=y)return x<y?-1:1;i++;j++}}return a.length-i-b.length+j}).join('\n')+'\n')
