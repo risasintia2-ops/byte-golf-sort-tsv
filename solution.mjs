@@ -1,0 +1,1 @@
+let d='';process.stdin.on('data',c=>d+=c).on('end',()=>{let c=new Intl.Collator(0,{numeric:1});console.log(d.trimEnd().split('\n').sort((a,b)=>c.compare(a.split('\t')[1]??'',b.split('\t')[1]??'')).join('\n'))})
